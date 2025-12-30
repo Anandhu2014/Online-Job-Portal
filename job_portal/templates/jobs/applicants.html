@@ -1,0 +1,44 @@
+<!-- recruiter_applicants.html -->
+{% extends 'base_2.html' %}
+
+{% block section %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">Applicants for Your Jobs</h2>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Job Title</th>
+                <th>Applicant Name</th>
+                <th>Email</th>
+                <th>Resume</th>
+                <th>Applied At</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for application in applicants %}
+            <tr>
+                <td>{{ application.job.title }}</td>
+                <td>{{ application.job_seeker.full_name }}</td>
+                <td>{{ application.job_seeker.profile.email }}</td>
+                <td>
+                    {% if application.resume %}
+                        <a href="{{ application.resume.url }}" target="_blank">View Resume</a>
+                    {% elif application.job_seeker.resume %}
+                        <a href="{{ application.job_seeker.resume.url }}" target="_blank">View Resume</a>
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>{{ application.applied_at|date:"d M Y H:i" }}</td>
+                
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No applicants found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

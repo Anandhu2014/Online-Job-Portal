@@ -1,0 +1,95 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Recruiter Management</h2>
+
+    <!-- Search Bar -->
+    <form method="get" class="d-flex mb-3">
+        <input type="text" name="search" class="form-control me-2"
+               placeholder="Search by name, company, phone..."
+               value="{{ search_query }}">
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+
+    <!-- Recruiter Table -->
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Company</th>
+                        <th>Recruiter Name</th>
+                        <th>Phone</th>
+                        <th>Website</th>
+                        <th>Logo</th>
+                        <th>Approval Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for recruiter in recruiters %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ recruiter.company_name }}</td>
+
+                        <td>{{ recruiter.recruiter_name }}</td>
+
+                        <td>{{ recruiter.phone|default:"-" }}</td>
+
+                        <td>
+                            {% if recruiter.company_website %}
+                                <a href="{{ recruiter.company_website }}" target="_blank">Visit</a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if recruiter.company_logo %}
+                                <img src="{{ recruiter.company_logo.url }}" width="50" height="50"
+                                     class="rounded" alt="Logo">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if recruiter.approved %}
+                                <span class="badge bg-success">Approved</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if not recruiter.approved %}
+                                <a href="{% url 'approve_recruiter' recruiter.pk %}"
+                                   class="btn btn-sm btn-success">
+                                   Approve
+                                </a>
+                            {% else %}
+                                <button class="btn btn-sm btn-secondary" disabled>Approved</button>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-3 text-muted">
+                            No recruiters found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

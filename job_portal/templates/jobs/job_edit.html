@@ -1,0 +1,125 @@
+{% extends 'base_2.html' %}
+
+{% block section %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                    <h3 class="mb-0">Edit The Job</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label class="form-label">Job Title</label>
+                            {{ form.title }}
+                        </div>
+
+                        <!-- Company Name -->
+                        <div class="mb-3">
+                            <label class="form-label">Company Name</label>
+                            {{ form.company_name }}
+                        </div>
+
+                        <!-- Company Logo -->
+                        <div class="mb-3">
+                            <label class="form-label">Company Logo</label>
+                            {{ form.company_logo }}
+                            {% if form.errors.company_logo%}
+                            <p class="text-sm text-danger">{{form.errors.company_logo.0}}</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                             <img src="{{form.instance.company_logo.url}}" style="width:100px; height:100px; object-fit:fill" alt="">
+                        </div>
+                        <br>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label">Job Description</label>
+                            {{ form.description }}
+                        </div>
+
+                        <!-- Requirements -->
+                        <div class="mb-3">
+                            <label class="form-label">Requirements</label>
+                            {{ form.requirements }}
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            {{ form.location }}
+                        </div>
+
+                        <!-- Salary -->
+                        <div class="mb-3">
+                            <label class="form-label">Salary</label>
+                            {{ form.salary }}
+                        </div>
+
+                        <!-- Experience Required -->
+                        <div class="mb-3">
+                            <label class="form-label">Experience Required</label>
+                            {{ form.experience_required }}
+
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Website</label>
+                            {{ form.website_link }}
+                            {% if form.errors.website_link%}
+                            <p class="text-sm text-danger">{{form.errors.website_link.0}}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Contact Email</label>
+                            {{ form.contact_email }}
+                            {% if form.errors.contact_email%}
+                            <p class="text-sm text-danger">{{form.errors.contact_email.0}}</p>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Job Type & Category in Row -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Job Type</label>
+                                {{ form.job_type }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Category</label>
+                                {{ form.category }}
+                            </div>
+                        </div>
+
+                        <!-- Deadline -->
+                        <div class="mb-3">
+                            <label class="form-label">Application Deadline</label>
+                            {{ form.deadline }}
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary px-4 py-2">
+                                Edit Job
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

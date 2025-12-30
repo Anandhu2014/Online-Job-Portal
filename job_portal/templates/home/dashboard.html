@@ -1,0 +1,183 @@
+{% extends 'base.html'%}
+
+{% block section %}
+
+    <div class="hero-section">
+        <div class="overlay"></div>
+
+        <!-- Center Content -->
+        <div class="content-box">
+            <h1 class="portal-title"><span style="color:blue;">Career</span><span style="color:rgb(191, 42, 250);">Connect</span> Job Portal</h1>
+            <p class="description">Find your dream job with CareerConnect. Explore thousands of job opportunities across various industries and apply instantly.</p>
+
+        </div>
+
+       
+    </div>
+
+    <br><br>
+
+    <div class="container my-4">
+
+    <h2 class="text-center mb-4 fw-bold">Find Jobs</h2>
+
+    <!-- FILTER FORM -->
+    <form method="GET" class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <input type="text" 
+                   class="form-control"
+                   name="search"
+                   value="{{ search_query }}"
+                   placeholder="Search title / company / location...">
+        </div>
+
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                {% for value, label in categories %}
+                    <option value="{{ value }}" {% if category_filter == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">Filter</button>
+        </div>
+
+        <div class="col-md-2">
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary w-100">Reset</a>
+        </div>
+
+    </form>
+
+    <!-- JOB LIST -->
+    {% for job in jobs %}
+    <div class="card shadow-sm border-0 mb-4 p-3 bg-light">
+        <div class="row align-items-center">
+
+            <!-- Company Logo -->
+            <div class="col-md-2 text-center">
+                {% if job.company_logo %}
+                    <img src="{{ job.company_logo.url }}" alt="Logo"
+                         class="img-fluid rounded" style="height:70px; width:70px; object-fit:cover;">
+                {% else %}
+                    <div class="bg-light rounded d-flex justify-content-center align-items-center"
+                         style="height:70px; width:70px;">
+                        <span class="text-secondary small">No Logo</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Job Info -->
+            <div class="col-md-7">
+                <h5 class="fw-bold mb-1">{{ job.title }}</h5>
+                <p class="text-muted mb-1">{{ job.company_name }}</p>
+
+                <div class="d-flex gap-4 text-muted small mt-2">
+                    <span><i class="bi bi-geo-alt-fill text-success"></i> {{ job.location }}</span>
+                    <span><i class="bi bi-tag-fill text-info"></i> {{ job.category }}</span>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="col-md-3 text-end">
+
+                <a href="{% url 'job_seeker_login' %}" 
+                   class="btn btn-outline-primary btn-sm me-1">View</a>
+
+                <a href="{% url 'job_seeker_login' %} " 
+                   class="btn btn-outline-primary btn-sm me-1">Apply</a>
+
+                <p class="small text-muted mt-3">
+                    <i class="bi bi-calendar-event"></i> Deadline: {{ job.deadline|date:"d M, Y" }}
+                </p>
+                <p class="small text-muted">
+                    <i class="bi bi-clock"></i> Posted: {{ job.created_at|date:"d M, Y" }}
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-center text-muted mt-5">No job postings available.</p>
+    {% endfor %}
+
+    </div>
+
+
+
+    <br><br>
+
+    <section class="steps-section">
+            <h2 class="main-title">Get Hired in 4 <span>Quick Easy Steps</span></h2>
+            <h5 class="subtitle">
+                Follow Our Simple, Step-by-Step Guide to Quickly Land Your Dream Job 
+                and Start Your New Career Journey.
+            </h5>
+
+            <div class="path-container">
+                <!-- <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+                    <path d="M0 20 Q 25 0 50 20 Q 75 40 100 20"
+                        stroke="#0905f8ff" fill="none" stroke-width="0.5" stroke-dasharray="3 3"/>
+                </svg> -->
+                <img src="/static/assets/images/plane.jpg" alt="">
+
+            </div>
+
+            <div class="steps-wrapper">
+
+                <div class="step-card">
+                    <div class="icon-box" style="background:#ff8050;">
+                        <i class="icon">👤</i>
+                    </div>
+                    <h3>Create an Account</h3>
+                    <p>
+                        Sign up with just a few clicks to unlock exclusive access to a world of job 
+                        opportunities and land your dream job. It's quick, easy, and completely free.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="icon-box" style="background:#8a63f2;">
+                        <i class="icon">🔍</i>
+                    </div>
+                    <h3>Search Job</h3>
+                    <p>
+                        Dive into our job database tailored to match your skills and preferences. 
+                        With our advanced search filters, finding the perfect job has never been easier.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="icon-box" style="background:#2dd7c8;">
+                        <i class="icon">📄</i>
+                    </div>
+                    <h3>Upload CV/Resume</h3>
+                    <p>
+                        Showcase your experience by uploading your CV or resume. Let employers know why you’re 
+                        the perfect candidate for their job openings.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="icon-box" style="background:#ffd43b;">
+                        <i class="icon">💼</i>
+                    </div>
+                    <h3>Get Job</h3>
+                    <p>
+                        Take the final step towards your new career. Start your professional journey and secure 
+                        the job you've been dreaming of.
+                    </p>
+                </div>
+
+            </div>
+    </section>
+
+   
+    
+
+{% endblock %}

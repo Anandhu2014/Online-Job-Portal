@@ -1,0 +1,50 @@
+body {
+  background: #f5f7fb;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.sidebar {
+  min-width: 260px;
+  max-width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #e6e9ef;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.card-ghost {
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border: 1px solid #eef2f7;
+}
+
+.small-muted {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.pipeline-step {
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px dashed transparent;
+}
+
+.pipeline-step.active {
+  background: #e9f5ff;
+  border-color: #cfeefa;
+}
+
+.actions .btn {
+  margin-right: 6px;
+}
+.nav .nav-link{
+    color: blue;
+    text-decoration: solid;
+    
+}
+.nav .nav-link:hover{
+    background:#dbecfa;
+
+}
+

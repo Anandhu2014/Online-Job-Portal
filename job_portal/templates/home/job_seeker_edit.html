@@ -1,0 +1,102 @@
+{% extends 'job-seeker.html' %}
+
+{% block details %}
+
+<div class="container mt-4">
+
+    <h3 class="fw-bold mb-3">Edit Profile</h3>
+
+    <div class="card shadow-sm p-4">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- PHOTO PREVIEW -->
+            <div class="text-center mb-4">
+                {% if request.user.jobseeker_profile.photo %}
+                    <img src="{{ request.user.jobseeker_profile.photo.url }}" 
+                         width="120" height="120" 
+                         class="rounded-circle shadow" style="object-fit: cover;">
+                {% else %}
+                    <img src="/static/assets/images/default-user.png" 
+                         width="120" height="120" class="rounded-circle">
+                {% endif %}
+            </div>
+
+            <!-- FULL NAME -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Full Name</label>
+                {{ form.full_name }}
+                {% if form.full_name.errors %}
+                    <div class="text-danger small">{{ form.full_name.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Phone</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                    <div class="text-danger small">{{ form.phone.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Experience</label>
+                {{ form.experience }}
+                {% if form.experience.errors %}
+                    <div class="text-danger small">{{ form.experience.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- SKILLS -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Skills</label>
+                {{ form.skills }}
+                {% if form.skills.errors %}
+                    <div class="text-danger small">{{ form.skills.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- RESUME -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Resume</label><br>
+                
+                {% if request.user.jobseeker_profile.resume %}
+                    <a href="{{ request.user.jobseeker_profile.resume.url }}" 
+                       target="_blank" class="btn btn-sm btn-outline-secondary mb-2">
+                        Current Resume
+                    </a><br>
+                {% endif %}
+                
+                {{ form.resume }}
+                {% if form.resume.errors %}
+                    <div class="text-danger small">{{ form.resume.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- PHOTO UPLOAD -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Profile Photo</label>
+                {{ form.photo }}
+                {% if form.photo.errors %}
+                    <div class="text-danger small">{{ form.photo.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'job_seeker_profile' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary px-4">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

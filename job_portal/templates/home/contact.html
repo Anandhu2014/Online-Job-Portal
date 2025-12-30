@@ -1,0 +1,49 @@
+{% extends 'base.html'%}
+
+{% block section %}
+
+<div class="contact-container">
+
+    <!-- Left Section: Contact Details -->
+    <div class="contact-info">
+        <h1>Contact Us</h1>
+        <p>
+            We’re here to help you with any questions related to CareerConnect, 
+            job postings, or account support. Feel free to reach out!
+        </p>
+
+        <h3>📍 Office Address</h3>
+        <p>CareerConnect Technologies Pvt. Ltd.<br>
+        Technopark, Trivandrum, Kerala</p>
+
+        <h3>📞 Phone</h3>
+        <p>+91 98765 43210</p>
+
+        <h3>📧 Email</h3>
+        <p>support@careerconnect.com</p>
+
+        <h3>⏱ Working Hours</h3>
+        <p>Monday – Friday: 9:00 AM – 6:00 PM</p>
+    </div>
+
+    <!-- Right Section: Contact Form -->
+    {% comment %} <div class="contact-form">
+        <h2>Send Us a Message</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="text" name="name" placeholder="Your Name" required>
+
+            <input type="email" name="email" placeholder="Your Email" required>
+
+            <textarea name="message" placeholder="Your Message" required></textarea>
+
+            <button type="submit" class="btn-send">Send Message</button>
+        </form>
+    </div> {% endcomment %}
+
+</div>
+
+
+{% endblock %}

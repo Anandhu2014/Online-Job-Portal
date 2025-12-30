@@ -1,0 +1,59 @@
+{% extends "job-seeker.html" %}
+{% block details %}
+
+<div class="container my-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Apply for {{ job.title }}</h4>
+                    <small>{{ job.company_name }}</small>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" value="{{ job_seeker.full_name }}" class="form-control" readonly>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" value="{{ job_seeker.profile.email }}" class="form-control" readonly>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" value="{{ job_seeker.phone }}" class="form-control" readonly>
+                        </div>
+
+                        <!-- Resume -->
+                        <div class="mb-3">
+                            <label class="form-label">Upload Resume</label>
+                            {{ form.resume }}
+                        </div>
+
+                       
+                        <button type="submit" class="btn btn-primary w-100">
+                            Submit Application
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

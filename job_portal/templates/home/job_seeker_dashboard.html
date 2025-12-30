@@ -1,0 +1,57 @@
+{% extends 'job-seeker.html' %}
+
+{% block details %}
+
+<h2 class="fw-bold mb-4">Welcome Back, {{ job_seeker.full_name }}!</h2>
+
+<!-- Profile Card -->
+<div class="card shadow-sm border-0 p-3 mb-4 profile-card bg-white">
+    <div class="d-flex align-items-center">
+        
+        {% if job_seeker.photo %}
+            <img src="{{ job_seeker.photo.url }}" class="rounded-circle me-3"
+                 style="height:80px;width:80px;object-fit:cover;">
+        {% else %}
+            <img src="https://via.placeholder.com/80" class="rounded-circle me-3">
+        {% endif %}
+        
+        <div>
+            <h5 class="fw-bold mb-1">{{ job_seeker.full_name }}</h5>
+            <p class="text-muted mb-0">
+                {{ job_seeker.skills|default:"Skills not added" }}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm border-0 text-center">
+            <h5>Applied Jobs</h5>
+            <h2 class="fw-bold mb-0 text-primary">{{ applied_count }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Recent Applied Jobs -->
+<h4 class="fw-bold mb-3">Recently Applied Jobs</h4>
+
+{% if applied_jobs %}
+    {% for application in applied_jobs %}
+        <div class="card shadow-sm border-0 p-3 mb-3 job-card">
+            <h5 class="fw-bold">{{ application.job.title }}</h5>
+            <p class="mb-1 text-muted">
+                {{ application.job.company_name }} • {{ application.job.location }}
+            </p>
+            <p class="text-muted small">
+                Applied on: {{ application.applied_at|date:"d M Y" }}
+            </p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">You haven’t applied for any jobs yet.</p>
+{% endif %}
+
+{% endblock %}
